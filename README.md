@@ -17,4 +17,3 @@ A small single-cycle 8-bit CPU written in Verilog, built block by block.
 
 ## Run
 iverilog -o sim alu.v regfile.v pc.v imem.v cpu.v cpu_tb.v && vvp sim
-bad line
