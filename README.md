@@ -12,6 +12,7 @@ A small single-cycle 8-bit CPU written in Verilog, built block by block.
 ## Instructions
 - ADD/SUB/AND/OR/XOR (opcodes 0 to 4)
 - LDI (opcode 8): load an 8-bit constant
+- JEQ (opcode 9): jump if two registers are equal
 - JMP (opcode F): jump to an address
 
 ## Run
