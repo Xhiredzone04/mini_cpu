@@ -1,5 +1,7 @@
 # Mini 8-bit CPU
 
+![CI](https://github.com/Xhiredzone04/mini_cpu/actions/workflows/ci.yml/badge.svg)
+
 A small single-cycle 8-bit CPU written in Verilog, built block by block.
 
 ## Blocks
