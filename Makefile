@@ -16,3 +16,7 @@ test:
 
 clean:
 > rm -f sim sim_alu sim_rf sim_fetch *.vcd
+
+.PHONY: check
+check:
+> ./run_tests.sh

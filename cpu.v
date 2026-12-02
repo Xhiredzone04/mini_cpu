@@ -13,7 +13,7 @@ module cpu (
     wire is_ldi = (opcode == 4'h8);
     wire is_jeq = (opcode == 4'h9);
     wire is_jmp = (opcode == 4'hF);
-    wire is_alu = (opcode <= 4'h4);
+    wire is_alu = (opcode <= 4'h7);
     wire we     = is_ldi | is_alu;
 
     wire       jump      = is_jmp | (is_jeq & zero);

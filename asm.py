@@ -8,6 +8,9 @@ Syntax (one instruction per line, ';' starts a comment, 'name:' defines a label)
   LDI rd, imm            (0-255)
   JEQ ra, rb, label      (label must be at address 0-7)
   JMP label              (address 0-15)
+  SHL rd, ra             (rd = ra << 1)
+  SHR rd, ra             (rd = ra >> 1)
+  MOV rd, rb             (rd = rb)
   NOP                    (ADD r0, r0, r0)
   HALT                   (JMP to itself)
 """
@@ -16,6 +19,7 @@ import re
 import sys
 
 ALU_OPS = {"ADD": 0, "SUB": 1, "AND": 2, "OR": 3, "XOR": 4}
+SHIFT_OPS = {"SHL": 5, "SHR": 6}
 ROM_SIZE = 16
 
 
@@ -77,6 +81,12 @@ def encode(items, labels):
             need(3)
             rd, ra, rb = (reg(a, ln) for a in args)
             w = (ALU_OPS[mnem] << 12) | (rd << 9) | (ra << 6) | (rb << 3)
+        elif mnem in SHIFT_OPS:
+            need(2)
+            w = (SHIFT_OPS[mnem] << 12) | (reg(args[0], ln) << 9) | (reg(args[1], ln) << 6)
+        elif mnem == "MOV":
+            need(2)
+            w = (0x7 << 12) | (reg(args[0], ln) << 9) | (reg(args[1], ln) << 3)
         elif mnem == "LDI":
             need(2)
             imm = number(args[1], ln)

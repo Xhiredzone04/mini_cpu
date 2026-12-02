@@ -17,3 +17,14 @@ A small single-cycle 8-bit CPU written in Verilog, built block by block.
 
 ## Run
 iverilog -o sim alu.v regfile.v pc.v imem.v cpu.v cpu_tb.v && vvp sim
+
+## Assembler and tests
+Write programs in `programs/*.asm` and run them with the assembler:
+
+    make run PROG=multiply     # assemble to imem.v and simulate
+    make check                 # self-checking regression (PASS/FAIL)
+
+Instructions: ADD/SUB/AND/OR/XOR rd,ra,rb | SHL rd,ra | SHR rd,ra | MOV rd,rb |
+LDI rd,imm | JEQ ra,rb,label (target 0-7) | JMP label | NOP | HALT
+
+`make run` overwrites `imem.v`; restore the default with `git checkout imem.v`.
