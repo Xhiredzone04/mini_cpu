@@ -13,7 +13,7 @@ module cpu_loop_tb;
         rst = 1;
         #12 rst = 0;
         repeat (16) begin
-            #10 $display("pc=%0d instr=%h r1=%0d", pc_out, instr, dut.u_rf.regs[1]);
+            #10 $display("pc=%0d instr=%h r1=%0d r3=%0d", pc_out, instr, dut.u_rf.regs[1], dut.u_rf.regs[3]);
         end
         $finish;
     end
